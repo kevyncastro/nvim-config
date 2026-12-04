@@ -498,6 +498,18 @@ do
   -- cursor location to LINE:COLUMN
   ---@diagnostic disable-next-line: duplicate-set-field
   statusline.section_location = function() return '%2l:%-2v' end
+  ---@diagnostic disable-next-line: duplicate-set-field
+  statusline.section_filename = function() return '' end
+
+  local FILE_PATH_WINBAR = '%F%m%r'
+  vim.api.nvim_create_autocmd('BufWinEnter', {
+    desc = 'Show the file path in the winbar of file windows',
+    group = vim.api.nvim_create_augroup('kickstart-file-path-winbar', { clear = true }),
+    callback = function(args)
+      local isFileWindow = vim.bo[args.buf].buftype == '' and vim.api.nvim_win_get_config(0).relative == ''
+      vim.wo.winbar = isFileWindow and FILE_PATH_WINBAR or ''
+    end,
+  })
 
   -- ... and there is more!
   --  Check out: https://github.com/nvim-mini/mini.nvim
